@@ -1,4 +1,4 @@
-using DevExpress.Office.DigitalSignatures;
+﻿using DevExpress.Office.DigitalSignatures;
 using DevExpress.Office.Tsp;
 using DevExpress.Pdf;
 
@@ -10,7 +10,7 @@ internal static class Program {
     const string OutputDirectoryName = "Output";
     const string OutputFileName = "Document.pdf";
     const string CertificatePassword = "dxdemo";
-    const string TsaUrl = "https://www.freetsa.org/tsr";
+    const string TsaUrl = "http://timestamp.digicert.com";
     const HashAlgorithmType CertificateHashAlgorithm = HashAlgorithmType.SHA256;
     const HashAlgorithmType TsaHashAlgorithm = HashAlgorithmType.SHA256;
     const PdfSignatureAppearanceType AppearanceType = PdfSignatureAppearanceType.None;

@@ -17,6 +17,12 @@ namespace BlazorDemo.OfficeFileApi.Models.PdfProcessing {
                         new[] { nameof(PageRange) });
                     yield break;
                 }
+                if(PageRange.Length > 1000) {
+                    yield return new ValidationResult(
+                        "The range must not exceed 1000 characters.",
+                        new[] { nameof(PageRange) });
+                    yield break;
+                }
 
                 // Accept patterns like: 1,2,4-6, 10-12,15
                 const string pattern = @"^\s*\d+(\s*-\s*\d+)?(\s*,\s*\d+(\s*-\s*\d+)?)*\s*$";

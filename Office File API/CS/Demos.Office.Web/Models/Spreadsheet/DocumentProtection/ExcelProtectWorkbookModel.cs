@@ -4,7 +4,7 @@ namespace BlazorDemo.OfficeFileApi.Models.Spreadsheet.DocumentProtection {
     public class ExcelProtectWorkbookModel : ExcelFileModelBase {
         [Required(ErrorMessage = "Password is required")]
         [MinLength(1, ErrorMessage = "Password cannot be empty")]
-        public string WorkbookPassword { get; set; } = "123";
+        public string WorkbookPassword { get; set; }
 
         [RegularExpression(@"^(xlsx|xls|xlsm|xltx|xlt|xltm|xlsb)$",
             ErrorMessage = "Invalid output format. Supported formats for protection: xlsx, xls, xlsm, xltx, xlt, xltm, xlsb")]

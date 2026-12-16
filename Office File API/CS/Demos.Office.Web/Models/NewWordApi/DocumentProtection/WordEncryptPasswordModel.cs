@@ -19,8 +19,8 @@ namespace BlazorDemo.OfficeFileApi.Models.NewWordApi.DocumentProtection {
 
         internal readonly List<object> EncryptionTypes = new()
     {
-        new { Text = "Compatible Encryption (RC4 128-bit)", Value = EncryptionType.Compatible },
-        new { Text = "Strong Encryption (AES 256-bit)", Value = EncryptionType.Strong }
+        new { Text = "Strong Encryption (AES 256-bit)", Value = EncryptionType.Strong },
+        new { Text = "Compatible Encryption (RC4 128-bit)", Value = EncryptionType.Compatible }
     };
 
         public List<FormatInfo> OutputFormats { get; set; } = new()

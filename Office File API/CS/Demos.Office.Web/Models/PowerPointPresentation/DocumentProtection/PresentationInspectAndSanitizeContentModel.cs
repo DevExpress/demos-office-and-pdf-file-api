@@ -21,6 +21,8 @@
         public bool RemoveMetadata { get; set; } = true;
         public bool RemoveOleObjects { get; set; } = true;
         public bool RemoveOffSlideContent { get; set; } = true;
+        public bool RemoveCustomTags { get; set; } = true;
+        public bool RemoveThumbnail { get; set; } = true;
 
         public InspectOperationType OperationType { get; set; } = InspectOperationType.Inspect;
 

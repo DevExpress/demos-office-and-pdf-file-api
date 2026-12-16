@@ -296,6 +296,48 @@ These demos use the DevExpress OCR engine to recognize text in scanned documents
 | Recognize Text in a PDF Document | [OcrRecognizePdf](./OCR/Recognition/OcrRecognizePdf) | [Program.cs](./OCR/Recognition/OcrRecognizePdf/Program.cs) |
 | Recognize Text in a PDF Page Region | [OcrRecognizeRegion](./OCR/Recognition/OcrRecognizeRegion) | [Program.cs](./OCR/Recognition/OcrRecognizeRegion/Program.cs) |
 
+## Included Demos: Barcode Generation API
+
+These demos use the DevExpress Barcode Generation API (`BarcodeGenerator`) to create barcode images. Each demo writes a PNG file to the `Output` folder. The barcode value and symbology are defined as constants in `Program.cs`.
+
+| Demo | Folder | Program.cs |
+|---|---|---|
+| Generate an Aztec Barcode | [BarcodeAztec](./BarcodeGenerationApi/BarcodeAztec) | [Program.cs](./BarcodeGenerationApi/BarcodeAztec/Program.cs) |
+| Generate a Codabar Barcode | [BarcodeCodabar](./BarcodeGenerationApi/BarcodeCodabar) | [Program.cs](./BarcodeGenerationApi/BarcodeCodabar/Program.cs) |
+| Generate a Code 11 Barcode | [BarcodeCode11](./BarcodeGenerationApi/BarcodeCode11) | [Program.cs](./BarcodeGenerationApi/BarcodeCode11/Program.cs) |
+| Generate a Code 128 Barcode | [BarcodeCode128](./BarcodeGenerationApi/BarcodeCode128) | [Program.cs](./BarcodeGenerationApi/BarcodeCode128/Program.cs) |
+| Generate a Code 39 Barcode | [BarcodeCode39](./BarcodeGenerationApi/BarcodeCode39) | [Program.cs](./BarcodeGenerationApi/BarcodeCode39/Program.cs) |
+| Generate a Code 39 Extended Barcode | [BarcodeCode39Extended](./BarcodeGenerationApi/BarcodeCode39Extended) | [Program.cs](./BarcodeGenerationApi/BarcodeCode39Extended/Program.cs) |
+| Generate a Code 93 Barcode | [BarcodeCode93](./BarcodeGenerationApi/BarcodeCode93) | [Program.cs](./BarcodeGenerationApi/BarcodeCode93/Program.cs) |
+| Generate a Code 93 Extended Barcode | [BarcodeCode93Extended](./BarcodeGenerationApi/BarcodeCode93Extended) | [Program.cs](./BarcodeGenerationApi/BarcodeCode93Extended/Program.cs) |
+| Generate a Data Matrix Barcode | [BarcodeDataMatrix](./BarcodeGenerationApi/BarcodeDataMatrix) | [Program.cs](./BarcodeGenerationApi/BarcodeDataMatrix/Program.cs) |
+| Generate a GS1 Data Matrix Barcode | [BarcodeDataMatrixGs1](./BarcodeGenerationApi/BarcodeDataMatrixGs1) | [Program.cs](./BarcodeGenerationApi/BarcodeDataMatrixGs1/Program.cs) |
+| Generate a Deutsche Post Identcode Barcode | [BarcodeDeutschePostIdentcode](./BarcodeGenerationApi/BarcodeDeutschePostIdentcode) | [Program.cs](./BarcodeGenerationApi/BarcodeDeutschePostIdentcode/Program.cs) |
+| Generate a Deutsche Post Leitcode Barcode | [BarcodeDeutschePostLeitcode](./BarcodeGenerationApi/BarcodeDeutschePostLeitcode) | [Program.cs](./BarcodeGenerationApi/BarcodeDeutschePostLeitcode/Program.cs) |
+| Generate an EAN-13 Barcode | [BarcodeEan13](./BarcodeGenerationApi/BarcodeEan13) | [Program.cs](./BarcodeGenerationApi/BarcodeEan13/Program.cs) |
+| Generate an EAN-8 Barcode | [BarcodeEan8](./BarcodeGenerationApi/BarcodeEan8) | [Program.cs](./BarcodeGenerationApi/BarcodeEan8/Program.cs) |
+| Generate a GS1-128 Barcode | [BarcodeGs1128](./BarcodeGenerationApi/BarcodeGs1128) | [Program.cs](./BarcodeGenerationApi/BarcodeGs1128/Program.cs) |
+| Generate a GS1 DataBar Barcode | [BarcodeGs1DataBar](./BarcodeGenerationApi/BarcodeGs1DataBar) | [Program.cs](./BarcodeGenerationApi/BarcodeGs1DataBar/Program.cs) |
+| Generate an Industrial 2 of 5 Barcode | [BarcodeIndustrial2of5](./BarcodeGenerationApi/BarcodeIndustrial2of5) | [Program.cs](./BarcodeGenerationApi/BarcodeIndustrial2of5/Program.cs) |
+| Generate an Intelligent Mail Barcode | [BarcodeIntelligentMail](./BarcodeGenerationApi/BarcodeIntelligentMail) | [Program.cs](./BarcodeGenerationApi/BarcodeIntelligentMail/Program.cs) |
+| Generate an Intelligent Mail Package Barcode | [BarcodeIntelligentMailPackage](./BarcodeGenerationApi/BarcodeIntelligentMailPackage) | [Program.cs](./BarcodeGenerationApi/BarcodeIntelligentMailPackage/Program.cs) |
+| Generate an Interleaved 2 of 5 Barcode | [BarcodeInterleaved2of5](./BarcodeGenerationApi/BarcodeInterleaved2of5) | [Program.cs](./BarcodeGenerationApi/BarcodeInterleaved2of5/Program.cs) |
+| Generate an ITF-14 Barcode | [BarcodeItf14](./BarcodeGenerationApi/BarcodeItf14) | [Program.cs](./BarcodeGenerationApi/BarcodeItf14/Program.cs) |
+| Generate a Matrix 2 of 5 Barcode | [BarcodeMatrix2of5](./BarcodeGenerationApi/BarcodeMatrix2of5) | [Program.cs](./BarcodeGenerationApi/BarcodeMatrix2of5/Program.cs) |
+| Generate a Micro QR Code | [BarcodeMicroQrCode](./BarcodeGenerationApi/BarcodeMicroQrCode) | [Program.cs](./BarcodeGenerationApi/BarcodeMicroQrCode/Program.cs) |
+| Generate an MSI Plessey Barcode | [BarcodeMsiPlessey](./BarcodeGenerationApi/BarcodeMsiPlessey) | [Program.cs](./BarcodeGenerationApi/BarcodeMsiPlessey/Program.cs) |
+| Generate a PDF417 Barcode | [BarcodePdf417](./BarcodeGenerationApi/BarcodePdf417) | [Program.cs](./BarcodeGenerationApi/BarcodePdf417/Program.cs) |
+| Generate a Pharmacode Barcode | [BarcodePharmacode](./BarcodeGenerationApi/BarcodePharmacode) | [Program.cs](./BarcodeGenerationApi/BarcodePharmacode/Program.cs) |
+| Generate a PostNet Barcode | [BarcodePostNet](./BarcodeGenerationApi/BarcodePostNet) | [Program.cs](./BarcodeGenerationApi/BarcodePostNet/Program.cs) |
+| Generate a QR Code | [BarcodeQrCode](./BarcodeGenerationApi/BarcodeQrCode) | [Program.cs](./BarcodeGenerationApi/BarcodeQrCode/Program.cs) |
+| Generate a GS1 QR Code | [BarcodeQrCodeGs1](./BarcodeGenerationApi/BarcodeQrCodeGs1) | [Program.cs](./BarcodeGenerationApi/BarcodeQrCodeGs1/Program.cs) |
+| Generate an SSCC-18 Barcode | [BarcodeSscc18](./BarcodeGenerationApi/BarcodeSscc18) | [Program.cs](./BarcodeGenerationApi/BarcodeSscc18/Program.cs) |
+| Generate a UPC-A Barcode | [BarcodeUpca](./BarcodeGenerationApi/BarcodeUpca) | [Program.cs](./BarcodeGenerationApi/BarcodeUpca/Program.cs) |
+| Generate a UPC-E0 Barcode | [BarcodeUpce0](./BarcodeGenerationApi/BarcodeUpce0) | [Program.cs](./BarcodeGenerationApi/BarcodeUpce0/Program.cs) |
+| Generate a UPC-E1 Barcode | [BarcodeUpce1](./BarcodeGenerationApi/BarcodeUpce1) | [Program.cs](./BarcodeGenerationApi/BarcodeUpce1/Program.cs) |
+| Generate a UPC Supplemental 2 Barcode | [BarcodeUpcSupplemental2](./BarcodeGenerationApi/BarcodeUpcSupplemental2) | [Program.cs](./BarcodeGenerationApi/BarcodeUpcSupplemental2/Program.cs) |
+| Generate a UPC Supplemental 5 Barcode | [BarcodeUpcSupplemental5](./BarcodeGenerationApi/BarcodeUpcSupplemental5) | [Program.cs](./BarcodeGenerationApi/BarcodeUpcSupplemental5/Program.cs) |
+
 ## Online Demos
 
 - [Office File API Online Demos](https://demos.devexpress.com/OfficeFileAPI/BlazorServer/)

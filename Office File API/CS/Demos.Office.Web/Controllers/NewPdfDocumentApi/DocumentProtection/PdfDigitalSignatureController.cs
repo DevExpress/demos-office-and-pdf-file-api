@@ -73,10 +73,10 @@ namespace BlazorDemo.OfficeFileApi.Controllers.NewPdfDocumentApi.DocumentProtect
                 BuildSignatureAppearance(signatureWidget, dxImage, signatureOptions, appearanceSettings);
 
             var tsaClient = new TsaClient(
-                new Uri("https://www.freetsa.org/tsr", UriKind.Absolute),
+                new Uri("http://timestamp.digicert.com", UriKind.Absolute),
                 tsaHashAlgorithm);
 
-            var documentSigner = new Pkcs7DocumentSigner(signatureOptions, tsaClient);            
+            var documentSigner = new Pkcs7DocumentSigner(signatureOptions, tsaClient);
             doc.AddSignature(signatureField, documentSigner);
 
             var outputStream = new MemoryStream();

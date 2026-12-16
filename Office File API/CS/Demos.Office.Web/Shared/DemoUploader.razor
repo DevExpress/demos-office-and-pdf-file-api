@@ -28,7 +28,8 @@
                     <DxFileInput @ref="fileInputRef"
                                  AllowedFileExtensions="@AllowedFileExtensions"
                                  AcceptedFileTypes="@AllowedFileExtensions"
-                                 SelectButtonText="Upload a File"
+                                 AllowMultiFileUpload="@(MaxFileCount > 1)"
+                                 SelectButtonText="@(MaxFileCount > 1 ? "Upload Files" : "Upload a File")"
                                  MaxFileSize="@MaxFileSizeBytes"
                                  FilesUploading="OnFilesUploading"
                                  SelectedFilesChanged="@SelectedFilesChanged" MaxFileCount="@MaxFileCount">

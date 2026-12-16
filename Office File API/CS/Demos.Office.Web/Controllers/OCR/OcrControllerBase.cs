@@ -28,6 +28,18 @@ namespace BlazorDemo.OfficeFileApi.Controllers.OCR {
             return WithFallback(string.Join(Environment.NewLine, fragments.Select(f => f.Text)));
         }
 
+        protected static string ToText(IList<ImageRecognitionResult> images) {
+            if(images.Count == 1)
+                return ToText(images[0].TextFragments);
+            return WithFallback(string.Join(Environment.NewLine + Environment.NewLine, images.Select((image, index) =>
+                $"--- Image {index + 1} ---{Environment.NewLine}" +
+                string.Join(Environment.NewLine, image.TextFragments.Select(f => f.Text)))));
+        }
+
+        protected static IEnumerable<OcrImage> ToImages(IList<ImageRecognitionResult> images) {
+            return images.Select((image, index) => new OcrImage(index + 1, ToFragments(image.TextFragments).ToList()));
+        }
+
         protected static string ToText(IReadOnlyList<PdfPageRecognitionResult> pages) {
             if(pages.Count == 1)
                 return WithFallback(string.Join(Environment.NewLine, pages[0].TextFragments.Select(f => f.Text)));

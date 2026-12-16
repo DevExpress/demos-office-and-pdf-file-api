@@ -8,6 +8,8 @@ namespace BlazorDemo.OfficeFileApi
     }
     public static class RangeHelper
     {
+        const int MaxIndex = 10000;
+        const int MaxRangeLength = 1000;
         public static List<int> GetIndexesByRange(RangeExportMode exportMode, string range)
         {
             return exportMode switch
@@ -22,6 +24,8 @@ namespace BlazorDemo.OfficeFileApi
         {
             if (string.IsNullOrWhiteSpace(range))
                 return Enumerable.Empty<int>();
+            if (range.Length > MaxRangeLength)
+                throw new ArgumentException($"The range must not exceed {MaxRangeLength} characters.", nameof(range));
             var result = new SortedSet<int>();
             var tokens = range.Split(new[] { ',', ';', ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
             foreach (var raw in tokens)
@@ -37,6 +41,8 @@ namespace BlazorDemo.OfficeFileApi
                     {
                         if (start <= 0 || end <= 0) continue;
                         if (end < start) (start, end) = (end, start);
+                        if (start > MaxIndex) { result.Add(start - 1); continue; }
+                        end = Math.Min(end, MaxIndex);
                         for (int v = start; v <= end; v++) result.Add(v - 1);
                     }
                     continue;

@@ -1,6 +1,5 @@
 ﻿@page "/PdfProcessing/Forms/PdfRemoveFlattenForm"
 @using BlazorDemo.OfficeFileApi.Models.PdfProcessing.Forms
-@using BlazorDemo.OfficeFileApi.Pages.WordProcessing
 @inherits DemoPageComponentWithValidation<PdfRemoveFlattenFormModel>
 
 @namespace BlazorDemo.OfficeFileApi.Pages.PdfProcessing
@@ -19,7 +18,7 @@
             </DxCheckBox>
         </DxFormLayoutItem>
         <DxFormLayoutItem CaptionPosition="CaptionPosition.Vertical"
-                          Caption="Custom Field List"
+                          Caption="Form Fields"
                           ColSpanMd="4">
             <DxTagBox @bind-Values="selectedFields"
                       TData="string"
@@ -33,7 +32,8 @@
                                 @bind-Value="model.OperationType"
                                 Data="@model.OperationTypes"
                                 FullText="@($"{model.OperationType} Form Fields and Save")"
-                                Click="() => ProcessDownloadWithLoading(Process)" />
+                                Click="() => ProcessDownloadWithLoading(Process)"
+                                Enabled="model.ProcessAll || selectedFields.Any()" />
     </ButtonZoneLayoutItem>
 </DemoPageMainLayout>
 
@@ -67,7 +67,7 @@
 
         // Add form parameters from model
         content.Add(new StringContent(model.ProcessAll.ToString()), "ProcessAll");
-        if (!model.ProcessAll) {
+        if(!model.ProcessAll) {
             model.FieldsToProcess = string.Join(";", selectedFields);
             content.Add(new StringContent(model.FieldsToProcess), "FieldsToProcess");
         }

@@ -20,6 +20,8 @@ class Program {
     const bool RemoveNotes = true;
     const bool RemoveOleObjects = true;
     const bool RemoveOffSlideContent = true;
+    const bool RemoveCustomTags = true;
+    const bool RemoveThumbnail = true;
 
     static int Main() {
         try {
@@ -43,7 +45,9 @@ class Program {
                     Metadata = RemoveMetadata ? MetadataRemovalScope.All : MetadataRemovalScope.None,
                     RemoveNotes = RemoveNotes,
                     RemoveOleObjects = RemoveOleObjects,
-                    RemoveOffSlideContent = RemoveOffSlideContent
+                    RemoveOffSlideContent = RemoveOffSlideContent,
+                    RemoveCustomTags = RemoveCustomTags,
+                    RemoveThumbnail = RemoveThumbnail
                 });
             using var fileStream = File.Create(outputPath);
             outputStream.CopyTo(fileStream);

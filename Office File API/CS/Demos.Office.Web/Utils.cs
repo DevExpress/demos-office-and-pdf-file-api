@@ -29,6 +29,12 @@ namespace BlazorDemo.OfficeFileApi {
         }
     }
 
+    public static class ProtectionDemoUtils {
+        public static string GetProtectionDemoPassword(IConfiguration config) {
+            return config["ProtectionDemoSettings:Password"];
+        }
+    }
+
     static class NavigationManagerExtensions {
         public static string GetCurrentPageName(this NavigationManager navigationManager) =>
             navigationManager.GetPageNameByLocation(navigationManager.Uri);

@@ -39,7 +39,6 @@ namespace BlazorDemo.OfficeFileApi.Controllers.NewWordApi.DocumentConversion {
             };
             // Configure HTML export settings for image handling
             saveOptions.HtmlOptions.EmbedImages = true;
-            saveOptions.MhtOptions.EmbedImages = true;
 
             // Create output stream
             var outputStream = new MemoryStream();

@@ -319,4 +319,41 @@
     <Project Path="WordProcessing/SearchExtract/WordFindReplace/WordFindReplace.csproj" />
     <Project Path="WordProcessing/SearchExtract/WordMetadata/WordMetadata.csproj" />
   </Folder>
+  <Folder Name="/BarcodeGenerationApi/">
+    <Project Path="BarcodeGenerationApi/BarcodeAztec/BarcodeAztec.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeCodabar/BarcodeCodabar.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeCode11/BarcodeCode11.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeCode128/BarcodeCode128.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeCode39/BarcodeCode39.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeCode39Extended/BarcodeCode39Extended.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeCode93/BarcodeCode93.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeCode93Extended/BarcodeCode93Extended.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeDataMatrix/BarcodeDataMatrix.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeDataMatrixGs1/BarcodeDataMatrixGs1.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeDeutschePostIdentcode/BarcodeDeutschePostIdentcode.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeDeutschePostLeitcode/BarcodeDeutschePostLeitcode.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeEan13/BarcodeEan13.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeEan8/BarcodeEan8.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeGs1128/BarcodeGs1128.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeGs1DataBar/BarcodeGs1DataBar.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeIndustrial2of5/BarcodeIndustrial2of5.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeIntelligentMail/BarcodeIntelligentMail.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeIntelligentMailPackage/BarcodeIntelligentMailPackage.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeInterleaved2of5/BarcodeInterleaved2of5.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeItf14/BarcodeItf14.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeMatrix2of5/BarcodeMatrix2of5.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeMicroQrCode/BarcodeMicroQrCode.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeMsiPlessey/BarcodeMsiPlessey.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodePdf417/BarcodePdf417.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodePharmacode/BarcodePharmacode.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodePostNet/BarcodePostNet.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeQrCode/BarcodeQrCode.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeQrCodeGs1/BarcodeQrCodeGs1.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeSscc18/BarcodeSscc18.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeUpca/BarcodeUpca.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeUpce0/BarcodeUpce0.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeUpce1/BarcodeUpce1.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeUpcSupplemental2/BarcodeUpcSupplemental2.csproj" />
+    <Project Path="BarcodeGenerationApi/BarcodeUpcSupplemental5/BarcodeUpcSupplemental5.csproj" />
+  </Folder>
 </Solution>

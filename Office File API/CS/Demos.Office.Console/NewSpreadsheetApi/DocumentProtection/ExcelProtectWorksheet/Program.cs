@@ -5,7 +5,7 @@ class Program {
     const string OutputDirectoryName = "Output";
     const string OutputFileName = "Protected_Document.xlsx";
     static readonly DocumentFormat OutputFormat = DocumentFormat.Xlsx;
-    const string WorksheetPassword = "123";
+    const string WorksheetPassword = "demo-password";
     static readonly int[] WorksheetIndexes = { 0, 1 };
     static readonly WorksheetProtectionPermissions[] SelectedWorksheetProtectionPermissions = {
         WorksheetProtectionPermissions.SelectLockedCells,

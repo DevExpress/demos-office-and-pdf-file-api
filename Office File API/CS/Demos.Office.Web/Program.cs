@@ -5,7 +5,11 @@ using BlazorDemo.Services;
 using DevExpress.AIIntegration;
 using DevExpress.AIIntegration.Docs;
 using DevExpress.Blazor.DocumentMetadata;
+using DevExpress.Security.Resources;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.AI;
+
+AccessSettings.StaticResources.SetRules(UrlAccessRule.Deny(), DirectoryAccessRule.Deny());
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
@@ -58,6 +62,7 @@ builder.Services.AddHttpClient();
 
 // Add MVC services with controllers - REQUIRED for API controllers to work
 builder.Services.AddControllers();
+builder.Services.Configure<FormOptions>(options => options.MultipartBodyLengthLimit = 5 * 1024 * 1024);
 
 builder.WebHost.UseWebRoot("wwwroot");
 builder.WebHost.UseStaticWebAssets();

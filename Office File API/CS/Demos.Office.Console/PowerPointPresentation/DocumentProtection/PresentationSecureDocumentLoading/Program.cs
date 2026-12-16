@@ -15,6 +15,7 @@ class Program {
     const bool RemoveExternalImages = true;
     const bool RemoveMacros = true;
     const bool RemoveOleObjects = true;
+    const bool RemoveCustomTags = true;
     const RestrictedHyperlinkRemovalMode RestrictedHyperlinkRemovalMode = RestrictedHyperlinkRemovalMode.UriOnly;
 
     static int Main() {
@@ -42,6 +43,7 @@ class Program {
                     RemoveExternalImages = RemoveExternalImages,
                     RemoveMacros = RemoveMacros,
                     RemoveOleObjects = RemoveOleObjects,
+                    RemoveCustomTags = RemoveCustomTags,
                     RestrictedHyperlinkRemovalMode = RestrictedHyperlinkRemovalMode
                 },
                 out loadErrorMessage,

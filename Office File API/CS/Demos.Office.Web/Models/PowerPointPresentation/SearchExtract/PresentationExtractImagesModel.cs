@@ -28,6 +28,12 @@ namespace BlazorDemo.OfficeFileApi.Models.PowerPointPresentation.SearchExtract {
                         new[] { nameof(SlideRange) });
                     yield break;
                 }
+                if(SlideRange.Length > 1000) {
+                    yield return new ValidationResult(
+                        "The range must not exceed 1000 characters.",
+                        new[] { nameof(SlideRange) });
+                    yield break;
+                }
 
                 // Accept patterns like: 1,2,4-6, 10-12,15
                 const string pattern = @"^\s*\d+(\s*-\s*\d+)?(\s*,\s*\d+(\s*-\s*\d+)?)*\s*$";

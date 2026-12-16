@@ -45,7 +45,7 @@ namespace BlazorDemo.OfficeFileApi.Controllers.OCR.Recognition {
 
             var outputStream = new MemoryStream();
             if(outputFormat == "pdf") {
-                using var pdf = result.ToPdf(new PdfGenerationOptions { RotatePages = detectPageOrientation });
+                using var pdf = result.ToPdf(new PdfGenerationOptions { AdjustContentRotation = detectPageOrientation });
                 pdf.Save(outputStream);
             }
             else {

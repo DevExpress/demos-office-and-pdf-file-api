@@ -52,6 +52,8 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PowerPointPresentation.DocumentPr
                     RemoveNotes = model.RemoveNotes,
                     RemoveOleObjects = model.RemoveOleObjects,
                     RemoveOffSlideContent = model.RemoveOffSlideContent,
+                    RemoveCustomTags = model.RemoveCustomTags,
+                    RemoveThumbnail = model.RemoveThumbnail,
                 });
             return CreateOutputFile(outputStream, model.OutputFileFormat, model.OutputFileName);
         }

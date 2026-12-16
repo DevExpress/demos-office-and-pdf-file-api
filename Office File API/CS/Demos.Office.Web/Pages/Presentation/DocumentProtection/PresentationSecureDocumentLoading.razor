@@ -60,6 +60,7 @@
                 { "Macros", model.RemoveMacros },
                 { "OLE Objects", model.RemoveOleObjects },
                 { "Restricted Links", model.RestrictedHyperlinkRemovalMode != RestrictedHyperlinkRemovalMode.None },
+                { "Custom Tags", model.RemoveCustomTags },
             };
         SelectedContentValues = ListBoxData.Where(x => x.Value).Select(x => x.Key).ToList();
     }
@@ -73,6 +74,7 @@
         model.RemoveExternalImages = ListBoxData["External Images"];
         model.RemoveMacros = ListBoxData["Macros"];
         model.RemoveOleObjects = ListBoxData["OLE Objects"];
+        model.RemoveCustomTags = ListBoxData["Custom Tags"];
         model.RestrictedHyperlinkRemovalMode = ListBoxData["Restricted Links"] ? RestrictedHyperlinkRemovalMode.UriOnly : RestrictedHyperlinkRemovalMode.None;
     }
 
@@ -91,6 +93,7 @@
         content.Add(new StringContent(model.RemoveExternalImages.ToString()), "RemoveExternalImages");
         content.Add(new StringContent(model.RemoveMacros.ToString()), "RemoveMacros");
         content.Add(new StringContent(model.RemoveOleObjects.ToString()), "RemoveOleObjects");
+        content.Add(new StringContent(model.RemoveCustomTags.ToString()), "RemoveCustomTags");
         content.Add(new StringContent(model.RestrictedHyperlinkRemovalMode.ToString()), "RestrictedHyperlinkRemovalMode");
 
         var apiUrl = "api/presentation/secure-document-loading/load";

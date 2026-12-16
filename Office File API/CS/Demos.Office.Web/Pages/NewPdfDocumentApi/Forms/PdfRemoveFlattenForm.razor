@@ -1,4 +1,4 @@
-@page "/NewPdfDocumentApi/Forms/PdfRemoveFlattenForm"
+﻿@page "/NewPdfDocumentApi/Forms/PdfRemoveFlattenForm"
 @using BlazorDemo.OfficeFileApi.Models.NewPdfDocumentApi.Forms
 @inherits DemoPageComponentWithValidation<PdfRemoveFlattenFormModel>
 
@@ -32,7 +32,8 @@
                                 @bind-Value="model.OperationType"
                                 Data="@model.OperationTypes"
                                 FullText="@($"{model.OperationType} Form Fields and Save")"
-                                Click="() => ProcessDownloadWithLoading(Process)" />
+                                Click="() => ProcessDownloadWithLoading(Process)"
+                                Enabled="model.ProcessAll || selectedFields.Any()" />
     </ButtonZoneLayoutItem>
 </DemoPageMainLayout>
 

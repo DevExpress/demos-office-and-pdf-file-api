@@ -21,6 +21,7 @@ namespace BlazorDemo.OfficeFileApi.Models.PowerPointPresentation.DocumentProtect
         public bool RemoveExternalImages { get; set; } = true;
         public bool RemoveMacros { get; set; } = true;
         public bool RemoveOleObjects { get; set; } = true;
+        public bool RemoveCustomTags { get; set; } = true;
         public RestrictedHyperlinkRemovalMode RestrictedHyperlinkRemovalMode { get; set; } = RestrictedHyperlinkRemovalMode.UriOnly;
 
         public List<FormatInfo> OutputFormats { get; set; } = new() {

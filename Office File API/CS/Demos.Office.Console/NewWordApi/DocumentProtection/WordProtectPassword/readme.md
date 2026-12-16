@@ -9,3 +9,5 @@ This sample uses the new DevExpress Word Processing Document API (`WordDocument`
 - Output file: `Output/Protected_Document.docx` beside executable
 
 Sample removes existing protection, applies new protection with `DocumentProtectionOptions`, and saves document.
+
+Note: protection only restricts editing in compliant applications; it does not encrypt the content. To keep the content confidential, encrypt the document (see the `WordEncryptPassword` sample).
