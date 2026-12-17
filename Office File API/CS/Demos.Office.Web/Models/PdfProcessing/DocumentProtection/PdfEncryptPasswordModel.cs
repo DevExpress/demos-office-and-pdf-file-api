@@ -30,9 +30,9 @@ namespace BlazorDemo.OfficeFileApi.Models.PdfProcessing.DocumentProtection {
         [Required(ErrorMessage = "An encryption algorithm is required")]
         public PdfEncryptionAlgorithm EncryptionAlgorithm { get; set; } = PdfEncryptionAlgorithm.AES256;
         public List<object> EncryptionAlgorithms { get; } = new() {
-            new { Text = "ARC4", Value = PdfEncryptionAlgorithm.ARC4 },
+            new { Text = "AES256", Value = PdfEncryptionAlgorithm.AES256 },
             new { Text = "AES128", Value = PdfEncryptionAlgorithm.AES128 },
-            new { Text = "AES256", Value = PdfEncryptionAlgorithm.AES256}
+            new { Text = "ARC4", Value = PdfEncryptionAlgorithm.ARC4 }
         };
         [Required(ErrorMessage = "Password is required")]
         [MinLength(1, ErrorMessage = "Password cannot be empty")]

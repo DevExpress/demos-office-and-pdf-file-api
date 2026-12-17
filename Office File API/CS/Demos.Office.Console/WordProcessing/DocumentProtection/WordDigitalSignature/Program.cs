@@ -1,4 +1,4 @@
-using DevExpress.Office.DigitalSignatures;
+﻿using DevExpress.Office.DigitalSignatures;
 using DevExpress.Office.Tsp;
 using System.Security.Cryptography.X509Certificates;
 
@@ -8,7 +8,7 @@ class Program {
     const string OutputDirectoryName = "Output";
     const string OutputFileName = "Signed_Document.docx";
     const string CertificatePassword = "dxdemo";
-    const string TsaServer = "https://freetsa.org/tsr";
+    const string TsaServer = "http://timestamp.digicert.com";
     const HashAlgorithmType HashAlgorithm = HashAlgorithmType.SHA256;
     const string Role = "Sales Representative";
     const string Comments = "Demo Digital Signature";

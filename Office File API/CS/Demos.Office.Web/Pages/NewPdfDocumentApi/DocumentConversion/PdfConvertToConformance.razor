@@ -28,25 +28,39 @@
     // Model instance
     PdfConvertToConformanceModel model = new PdfConvertToConformanceModel();
 
-    bool reportReady;
+    // Inputs of the last successful conversion (used to request its report)
+    byte[] convertedFileBytes;
+    PdfACompatibility convertedCompatibility;
+    bool reportReady => convertedFileBytes != null;
 
-    async Task Process() {
+    MultipartFormDataContent CreateConversionContent(byte[] fileBytes, PdfACompatibility compatibility) {
         // Create multipart form data
-        using var content = CreateMultipartContent();
+        var content = CreateMultipartContent(fileBytes);
         AddCommonParameters(content, model.OutputFormat, model.OutputName);
 
-        // Add form parameters from model
-        content.Add(new StringContent(model.Compatibility.ToString()), "Compatibility");
+        // Add form parameters
+        content.Add(new StringContent(compatibility.ToString()), "Compatibility");
+        return content;
+    }
+
+    async Task Process() {
+        var fileBytes = fileUploadRef?.FileBytes;
+        var compatibility = model.Compatibility;
+        using var content = CreateConversionContent(fileBytes, compatibility);
 
         // Call controller API
         var apiUrl = "api/newpdfdocumentapi/pdf-document-conversion/convert-to-conformance";
         await ExecuteDownloadOperation(apiUrl, content, model.OutputName, model.OutputFormat.ToString());
 
-        reportReady = true;
+        convertedFileBytes = fileBytes;
+        convertedCompatibility = compatibility;
     }
 
     async Task GetConversionReport() {
+        // Send the converted document again: the report describes it even if another file is uploaded now
+        using var content = CreateConversionContent(convertedFileBytes, convertedCompatibility);
+
         var apiUrl = "api/newpdfdocumentapi/pdf-document-conversion/convert-to-conformance-report";
-        await ExecuteDownloadOperation(apiUrl, null, "Conversion Report", "txt");
+        await ExecuteDownloadOperation(apiUrl, content, "Conversion Report", "txt");
     }
 }

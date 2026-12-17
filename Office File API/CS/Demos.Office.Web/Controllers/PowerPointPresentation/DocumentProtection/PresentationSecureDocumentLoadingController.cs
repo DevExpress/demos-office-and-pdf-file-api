@@ -38,6 +38,7 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PowerPointPresentation.DocumentPr
                     RemoveExternalImages = model.RemoveExternalImages,
                     RemoveMacros = model.RemoveMacros,
                     RemoveOleObjects = model.RemoveOleObjects,
+                    RemoveCustomTags = model.RemoveCustomTags,
                     RestrictedHyperlinkRemovalMode = model.RestrictedHyperlinkRemovalMode
                 },
                 out loadErrorMessage,

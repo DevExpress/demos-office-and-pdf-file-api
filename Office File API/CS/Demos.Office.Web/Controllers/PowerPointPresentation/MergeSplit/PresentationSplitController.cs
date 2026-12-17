@@ -18,7 +18,7 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PowerPointPresentation.MergeSplit
             await file.CopyToAsync(inputStream);
             inputStream.Position = 0;
 
-            var slideIndexes = ParseSlideRange(model.SlideRange);
+            var slideIndexes = RangeHelper.ParseRange(model.SlideRange);
             var slideStreams = ExtractSlides(inputStream, slideIndexes, model.ExtractMode == SlideExtractMode.SingleFile, model.IsPdfOutput, PresentationFormatHelper.GetDocumentFormat(model.OutputFormat));
 
             if(slideStreams == null || slideStreams.Count == 0)
@@ -34,31 +34,6 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PowerPointPresentation.MergeSplit
             }
         }
 
-        IEnumerable<int> ParseSlideRange(string slideRange) {
-            if(string.IsNullOrWhiteSpace(slideRange))
-                return Enumerable.Empty<int>();
-            var result = new SortedSet<int>();
-            var tokens = slideRange.Split(new[] { ',', ';', ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-            foreach(var raw in tokens) {
-                var part = raw.Trim();
-                if(part.Length == 0) continue;
-                var dashIndex = part.IndexOf('-');
-                if(dashIndex > 0) {
-                    var startStr = part.Substring(0, dashIndex).Trim();
-                    var endStr = part.Substring(dashIndex + 1).Trim();
-                    if(int.TryParse(startStr, out int start) && int.TryParse(endStr, out int end)) {
-                        if(start <= 0 || end <= 0) continue;
-                        if(end < start) (start, end) = (end, start);
-                        for(int v = start; v <= end; v++) result.Add(v - 1);
-                    }
-                    continue;
-                }
-                if(int.TryParse(part, out int single)) {
-                    if(single > 0) result.Add(single - 1);
-                }
-            }
-            return result;
-        }
         #region Code
         IReadOnlyList<Stream> ExtractSlides(Stream inputStream, IEnumerable<int> slideIndexes, bool isSingleFileOutput,
             bool isPdfOutput, DocumentFormat documentFormat) {

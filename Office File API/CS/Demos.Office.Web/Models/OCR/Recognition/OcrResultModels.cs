@@ -6,4 +6,6 @@ namespace BlazorDemo.OfficeFileApi.Models.OCR.Recognition {
     public record OcrFragment(string Text, float? Confidence, OcrBounds Bounds, IReadOnlyList<OcrWord> Words);
 
     public record OcrPage(int Page, IReadOnlyList<OcrFragment> Fragments);
+
+    public record OcrImage(int Image, IReadOnlyList<OcrFragment> Fragments);
 }

@@ -7,7 +7,7 @@ namespace BlazorDemo.OfficeFileApi.Models.NewSpreadsheetApi.DocumentProtection {
     public class ExcelProtectWorksheetModel : ExcelFileModelBase, IValidatableObject {
         [Required(ErrorMessage = "Password is required")]
         [MinLength(1, ErrorMessage = "Password cannot be empty")]
-        public string WorksheetPassword { get; set; } = "123";
+        public string WorksheetPassword { get; set; }
 
         public override string OutputName { get; set; } = "Protected_Document";
 
@@ -40,6 +40,12 @@ namespace BlazorDemo.OfficeFileApi.Models.NewSpreadsheetApi.DocumentProtection {
             if(string.IsNullOrWhiteSpace(WorksheetRange)) {
                 yield return new ValidationResult(
                     "WorksheetRange is required.",
+                    new[] { nameof(WorksheetRange) });
+                yield break;
+            }
+            if(WorksheetRange.Length > 1000) {
+                yield return new ValidationResult(
+                    "The range must not exceed 1000 characters.",
                     new[] { nameof(WorksheetRange) });
                 yield break;
             }

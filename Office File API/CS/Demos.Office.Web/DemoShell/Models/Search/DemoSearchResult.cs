@@ -44,21 +44,18 @@ namespace BlazorDemo.DemoData {
             return null;
         }
 
+        static Regex CreateHighlightingRegex(string[][] requests) {
+            var requestReplace = string.Join("|", requests.Select(r => r[0]).Where(r => ValidForHighlightingRequest.IsMatch(r)).Select(Regex.Escape));
+            return new Regex($"([a-zA-Z0-9]*({requestReplace})[a-zA-Z0-9]*)", RegexOptions.IgnoreCase);
+        }
+
         public static string HighlightOccurences(string text, string[][] requests) {
-            var requestReplace = string.Join("|", requests.Select(r => r[0]).Where(r => ValidForHighlightingRequest.IsMatch(r)));
-            Regex re = new Regex($"([a-zA-Z0-9]*({requestReplace})[a-zA-Z0-9]*)", RegexOptions.IgnoreCase);
-            return re.Replace(text.Replace(" ", "&nbsp;"), "<span class=\"dxbl-filter-content\">$0</span>");
+            return CreateHighlightingRegex(requests).Replace(text.Replace(" ", "&nbsp;"), "<span class=\"dxbl-filter-content\">$0</span>");
         }
 
         Regex highlightingRegex;
         protected Regex HighlightingRegex {
-            get {
-                if(highlightingRegex == null) {
-                    var requestReplace = string.Join("|", Requests.Select(r => r[0]).Where(r => ValidForHighlightingRequest.IsMatch(r)));
-                    highlightingRegex = new Regex($"([a-zA-Z0-9]*({requestReplace})[a-zA-Z0-9]*)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-                }
-                return highlightingRegex;
-            }
+            get { return highlightingRegex ??= CreateHighlightingRegex(Requests); }
         }
 
         public string GetHighlightedMarkup(string text) {

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using BlazorDemo.OfficeFileApi.Models.PdfProcessing.DocumentProtection;
 #region Code
 using DevExpress.Pdf;
+using System.Security.Cryptography.X509Certificates;
 #endregion
 
 namespace BlazorDemo.OfficeFileApi.Controllers.PdfProcessing.DocumentProtection {
@@ -56,7 +57,7 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PdfProcessing.DocumentProtection 
 
             var certificate = pkcs7.GetSignatureCertificate();
             streamWriter.WriteLine($"Certificate Issuer : {certificate.IssuerName.Name}");
-            streamWriter.WriteLine($"Certificate Valid : {certificate.Verify()}");
+            streamWriter.WriteLine($"Certificate Valid : {VerifyCertificateOffline(certificate, pkcs7.GetSignatureCertificateChain())}");
 
             var timestampDate = pkcs7.GetTimeStampDate();
             streamWriter.WriteLine($"Has Timestamp : {timestampDate.HasValue}");
@@ -72,6 +73,14 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PdfProcessing.DocumentProtection 
             streamWriter.WriteLine();
         }
 
+        static bool VerifyCertificateOffline(X509Certificate2 certificate, X509Certificate2Collection embeddedCertificates) {
+            using var chain = new X509Chain();
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.ChainPolicy.DisableCertificateDownloads = true;
+            chain.ChainPolicy.ExtraStore.AddRange(embeddedCertificates);
+            return chain.Build(certificate);
+        }
+
         void ValidateClrOscp(PdfPkcs7Signature pkcs7, StreamWriter streamWriter) {
             streamWriter.WriteLine();
             streamWriter.WriteLine($"CRL/OCSP Information");
@@ -79,8 +88,8 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PdfProcessing.DocumentProtection 
             streamWriter.WriteLine($"OCSP Embedded : {pkcs7.OcspList != null}");
 
             var crlOcspOptions = new PdfRevocationVerificationOptions() {
-                TryFetchCrlOnline = pkcs7.CrlList == null,
-                TryFetchOcspOnline = pkcs7.OcspList == null,
+                TryFetchCrlOnline = false,
+                TryFetchOcspOnline = false,
             };
 
             var crlOcspResult = pkcs7.CheckCertificateRevocation(DateTime.UtcNow, crlOcspOptions);
@@ -100,8 +109,8 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PdfProcessing.DocumentProtection 
             streamWriter.WriteLine();
 
             var ltvOptions = new PdfLtvOptions() {
-                TryFetchCrlOnline = true,
-                TryFetchOcspOnline = true,
+                TryFetchCrlOnline = false,
+                TryFetchOcspOnline = false,
                 VerifyEntireCertificateChain = true,
             };
 

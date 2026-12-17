@@ -28,25 +28,39 @@
     // Model instance
     PdfToCompatibleModel model = new PdfToCompatibleModel();
 
-    bool reportReady;
+    // Inputs of the last successful conversion (used to request its report)
+    byte[] convertedFileBytes;
+    PdfCompatibility convertedCompatibilityLevel;
+    bool reportReady => convertedFileBytes != null;
 
-    async Task Process() {
+    MultipartFormDataContent CreateConversionContent(byte[] fileBytes, PdfCompatibility compatibilityLevel) {
         // Create multipart form data
-        using var content = CreateMultipartContent();
+        var content = CreateMultipartContent(fileBytes);
         AddCommonParameters(content, model.OutputFormat, model.OutputName);
 
-        // Add form parameters from model
-        content.Add(new StringContent(model.CompatibilityLevel.ToString()), "CompatibilityLevel");
+        // Add form parameters
+        content.Add(new StringContent(compatibilityLevel.ToString()), "CompatibilityLevel");
+        return content;
+    }
+
+    async Task Process() {
+        var fileBytes = fileUploadRef?.FileBytes;
+        var compatibilityLevel = model.CompatibilityLevel;
+        using var content = CreateConversionContent(fileBytes, compatibilityLevel);
 
         // Call controller API
         var apiUrl = "api/pdfprocessing/document-conversion/pdf-to-compatible";
         await ExecuteDownloadOperation(apiUrl, content, model.OutputName, model.OutputFormat.ToString());
 
-        reportReady = true;
+        convertedFileBytes = fileBytes;
+        convertedCompatibilityLevel = compatibilityLevel;
     }
 
     async Task GetConversionReport() {
+        // Send the converted document again: the report describes it even if another file is uploaded now
+        using var content = CreateConversionContent(convertedFileBytes, convertedCompatibilityLevel);
+
         var apiUrl = "api/pdfprocessing/document-conversion/pdf-to-compatible-report";
-        await ExecuteDownloadOperation(apiUrl, null, "Conversion Report", "txt");
+        await ExecuteDownloadOperation(apiUrl, content, "Conversion Report", "txt");
     }
 }

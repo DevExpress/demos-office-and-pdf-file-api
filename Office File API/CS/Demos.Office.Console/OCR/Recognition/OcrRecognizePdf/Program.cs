@@ -48,7 +48,7 @@ internal static class Program {
 
         var outputStream = new MemoryStream();
         if(outputFormat == "pdf") {
-            using var pdf = result.ToPdf(new PdfGenerationOptions { RotatePages = true });
+            using var pdf = result.ToPdf(new PdfGenerationOptions { AdjustContentRotation = true });
             pdf.Save(outputStream);
         }
         else {

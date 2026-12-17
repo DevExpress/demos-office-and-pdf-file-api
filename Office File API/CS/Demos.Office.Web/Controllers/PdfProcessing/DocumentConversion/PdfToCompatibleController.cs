@@ -8,29 +8,33 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PdfProcessing.DocumentConversion 
     [ApiController]
     [Route("api/pdfprocessing")]
     public class PdfToCompatibleController : PdfControllerBase {
-        static Stream conversionReportStream;
+        const string NoFileMessage = "No file uploaded. Send the PDF document to convert.";
 
         [HttpPost("document-conversion/pdf-to-compatible")]
         public async Task<IActionResult> ConvertPdfToCompatible(
             IFormFile file,
             [FromForm] PdfToCompatibleModel model) {
-            using var documentStream = new MemoryStream();
-            await file.CopyToAsync(documentStream);
-            documentStream.Position = 0;
+            if(file == null || file.Length == 0)
+                return BadRequest(NoFileMessage);
 
-            var outputStreams = ConvertToCompatible(documentStream, model.CompatibilityLevel);
-            outputStreams[0].Seek(0, SeekOrigin.Begin);
-            outputStreams[1].Seek(0, SeekOrigin.Begin);
-
-            conversionReportStream = new MemoryStream();
-            outputStreams[1].CopyTo(conversionReportStream);
-            conversionReportStream.Seek(0, SeekOrigin.Begin);
-
+            var outputStreams = await ConvertUploadedFile(file, model.CompatibilityLevel);
             return CreateOutputFile(outputStreams[0], model.OutputFormat, model.OutputName);
         }
         [HttpPost("document-conversion/pdf-to-compatible-report")]
-        public async Task<IActionResult> GetPdfConversionReport() {
-            return CreateOutputFile(conversionReportStream, "txt", "Conversion Report");
+        public async Task<IActionResult> GetPdfConversionReport(
+            IFormFile file,
+            [FromForm] PdfToCompatibleModel model) {
+            if(file == null || file.Length == 0)
+                return BadRequest(NoFileMessage);
+
+            var outputStreams = await ConvertUploadedFile(file, model.CompatibilityLevel);
+            return CreateOutputFile(outputStreams[1], "txt", "Conversion Report");
+        }
+        async Task<IReadOnlyList<Stream>> ConvertUploadedFile(IFormFile file, PdfCompatibility compatibilityLevel) {
+            using var documentStream = new MemoryStream();
+            await file.CopyToAsync(documentStream);
+            documentStream.Position = 0;
+            return ConvertToCompatible(documentStream, compatibilityLevel);
         }
         #region Code
         IReadOnlyList<Stream> ConvertToCompatible(Stream documentStream, PdfCompatibility compatibilityLevel) {

@@ -24,6 +24,14 @@ namespace BlazorDemo.OfficeFileApi.Models.PowerPointPresentation.MergeSplit
         };
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            if (SlideRange?.Length > 1000)
+            {
+                yield return new ValidationResult(
+                    "The range must not exceed 1000 characters.",
+                    new[] { nameof(SlideRange) });
+                yield break;
+            }
+
             const string pattern = @"^\s*\d+(\s*-\s*\d+)?(\s*,\s*\d+(\s*-\s*\d+)?)*\s*$";
             if (!string.IsNullOrWhiteSpace(SlideRange) && !Regex.IsMatch(SlideRange, pattern))
             {

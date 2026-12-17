@@ -23,6 +23,12 @@ namespace BlazorDemo.OfficeFileApi.Models.NewSpreadsheetApi.ManageSheets {
                         new[] { nameof(WorksheetRange) });
                     yield break;
                 }
+                if (WorksheetRange.Length > 1000) {
+                    yield return new ValidationResult(
+                        "The range must not exceed 1000 characters.",
+                        new[] { nameof(WorksheetRange) });
+                    yield break;
+                }
 
                 const string pattern = @"^\s*\d+(\s*-\s*\d+)?(\s*,\s*\d+(\s*-\s*\d+)?)*\s*$";
                 if (!Regex.IsMatch(WorksheetRange, pattern)) {

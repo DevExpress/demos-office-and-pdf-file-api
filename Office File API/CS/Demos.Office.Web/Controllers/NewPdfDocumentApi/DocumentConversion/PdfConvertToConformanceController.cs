@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using BlazorDemo.OfficeFileApi.Controllers.PdfProcessing;
 using BlazorDemo.OfficeFileApi.Models.NewPdfDocumentApi.DocumentConversion;
 #region Code
@@ -9,30 +9,35 @@ namespace BlazorDemo.OfficeFileApi.Controllers.NewPdfDocumentApi.DocumentConvers
     [ApiController]
     [Route("api/newpdfdocumentapi")]
     public class PdfConvertToConformanceController : PdfControllerBase {
-        static Stream conversionReportStream;
+        const string NoFileMessage = "No file uploaded. Send the PDF document to convert.";
 
         [HttpPost("pdf-document-conversion/convert-to-conformance")]
         public async Task<IActionResult> ConvertToConformance(
             IFormFile file,
             [FromForm] PdfConvertToConformanceModel model) {
-            using var documentStream = new MemoryStream();
-            await file.CopyToAsync(documentStream);
-            documentStream.Position = 0;
+            if(file == null || file.Length == 0)
+                return BadRequest(NoFileMessage);
 
-            var outputStreams = ConvertToPdfA(documentStream, model.Compatibility);
-            outputStreams[0].Seek(0, SeekOrigin.Begin);
-            outputStreams[1].Seek(0, SeekOrigin.Begin);
-
-            conversionReportStream = new MemoryStream();
-            outputStreams[1].CopyTo(conversionReportStream);
-            conversionReportStream.Seek(0, SeekOrigin.Begin);
-
+            var outputStreams = await ConvertUploadedFile(file, model.Compatibility);
             return CreateOutputFile(outputStreams[0], model.OutputFormat, model.OutputName);
         }
 
         [HttpPost("pdf-document-conversion/convert-to-conformance-report")]
-        public async Task<IActionResult> GetPdfConversionReport() {
-            return CreateOutputFile(conversionReportStream, "txt", "Conversion Report");
+        public async Task<IActionResult> GetPdfConversionReport(
+            IFormFile file,
+            [FromForm] PdfConvertToConformanceModel model) {
+            if(file == null || file.Length == 0)
+                return BadRequest(NoFileMessage);
+
+            var outputStreams = await ConvertUploadedFile(file, model.Compatibility);
+            return CreateOutputFile(outputStreams[1], "txt", "Conversion Report");
+        }
+
+        async Task<IReadOnlyList<Stream>> ConvertUploadedFile(IFormFile file, PdfACompatibility compatibility) {
+            using var documentStream = new MemoryStream();
+            await file.CopyToAsync(documentStream);
+            documentStream.Position = 0;
+            return ConvertToPdfA(documentStream, compatibility);
         }
 
         #region Code

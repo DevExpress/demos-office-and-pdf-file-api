@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 #region Code
 using DevExpress.Docs.Pdf;
+using System.Security.Cryptography.X509Certificates;
 #endregion Code
 
 namespace BlazorDemo.OfficeFileApi.Controllers.NewPdfDocumentApi.DocumentProtection {
@@ -63,7 +64,7 @@ namespace BlazorDemo.OfficeFileApi.Controllers.NewPdfDocumentApi.DocumentProtect
 
             var certificate = pkcs7.SignatureCertificate;
             streamWriter.WriteLine($"Certificate Issuer : {certificate.IssuerName.Name}");
-            streamWriter.WriteLine($"Certificate Valid : {certificate.Verify()}");
+            streamWriter.WriteLine($"Certificate Valid : {VerifyCertificateOffline(certificate, pkcs7.SignatureCertificateChain)}");
 
             var timestampDate = pkcs7.TimeStampDate;
             streamWriter.WriteLine($"Has Timestamp : {timestampDate.HasValue}");
@@ -77,6 +78,14 @@ namespace BlazorDemo.OfficeFileApi.Controllers.NewPdfDocumentApi.DocumentProtect
                 ValidateClrOscp(pkcs7, streamWriter);
 
             streamWriter.WriteLine();
+        }
+
+        static bool VerifyCertificateOffline(X509Certificate2 certificate, X509Certificate2Collection embeddedCertificates) {
+            using var chain = new X509Chain();
+            chain.ChainPolicy.RevocationMode = X509RevocationMode.NoCheck;
+            chain.ChainPolicy.DisableCertificateDownloads = true;
+            chain.ChainPolicy.ExtraStore.AddRange(embeddedCertificates);
+            return chain.Build(certificate);
         }
 
         void ValidateClrOscp(Pkcs7Signature pkcs7, StreamWriter streamWriter) {

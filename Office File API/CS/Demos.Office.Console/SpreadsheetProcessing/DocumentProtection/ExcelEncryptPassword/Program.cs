@@ -5,7 +5,7 @@ class Program {
     const string OutputDirectoryName = "Output";
     const string OutputFileName = "Encrypted_Document.xlsx";
     static readonly DocumentFormat OutputFormat = DocumentFormat.Xlsx;
-    const string Password = "123";
+    const string Password = "demo-password";
     const EncryptionType EncryptionType = DevExpress.Spreadsheet.EncryptionType.Strong;
 
     static int Main() {

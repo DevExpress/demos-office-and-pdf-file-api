@@ -4,7 +4,7 @@ namespace BlazorDemo.OfficeFileApi.Models.PowerPointPresentation.DocumentProtect
     public class PresentationEncryptPasswordModel : PresentationModelBase {
         [Required(ErrorMessage = "Password is required")]
         [MinLength(1, ErrorMessage = "Password cannot be empty")]
-        public string Password { get; set; } = "123";
+        public string Password { get; set; }
 
         [RegularExpression(@"^(Compatible|Strong)$",
             ErrorMessage = "Invalid encryption type. Supported types: Compatible, Strong")]
@@ -16,8 +16,8 @@ namespace BlazorDemo.OfficeFileApi.Models.PowerPointPresentation.DocumentProtect
         public override string OutputName { get; set; } = "Encrypted_Presentation";
 
         internal readonly List<object> EncryptionTypes = new() {
-            new { Text = "Compatible Encryption (RC4 128-bit)", Value = "Compatible" },
-            new { Text = "Strong Encryption (AES 256-bit)", Value = "Strong" }
+            new { Text = "Strong Encryption (AES 256-bit)", Value = "Strong" },
+            new { Text = "Compatible Encryption (RC4 128-bit)", Value = "Compatible" }
         };
 
         public List<FormatInfo> OutputFormats { get; set; } = new() {

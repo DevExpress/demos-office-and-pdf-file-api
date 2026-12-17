@@ -110,7 +110,7 @@ namespace BlazorDemo.OfficeFileApi.Controllers.PdfProcessing.DocumentProtection 
             using var documentSigner = new PdfDocumentSigner(documentStream);
 
             var tsaClient = new TsaClient(
-                new Uri("https://www.freetsa.org/tsr", UriKind.Absolute),
+                new Uri("http://timestamp.digicert.com", UriKind.Absolute),
                 tsaHashAlgorithm);
             var pkcs7Signer = new Pkcs7Signer(certificateStream, "dxdemo", certificateHashAlgorithm, tsaClient);
 

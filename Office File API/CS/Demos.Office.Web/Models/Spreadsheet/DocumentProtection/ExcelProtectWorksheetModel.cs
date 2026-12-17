@@ -6,7 +6,7 @@ namespace BlazorDemo.OfficeFileApi.Models.Spreadsheet.DocumentProtection {
     public class ExcelProtectWorksheetModel : ExcelFileModelBase {
         [Required(ErrorMessage = "Password is required")]
         [MinLength(1, ErrorMessage = "Password cannot be empty")]
-        public string WorksheetPassword { get; set; } = "123";
+        public string WorksheetPassword { get; set; }
 
         public override string OutputName { get; set; } = "Protected_Document";
 

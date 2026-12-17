@@ -7,9 +7,10 @@
 <DemoPageMainLayout Loading="@loading">
     <DocumentZoneLayoutItem>
         <DemoUploader @ref="fileUploadRef"
-                      Title="Select an Image"
+                      Title="Select Images"
                       AllowedFileExtensions="@model.AllowedFileExtensions"
-                      DefaultDocument="@DemoDocumentPaths.OcrSampleImage" />
+                      DefaultDocument="@DemoDocumentPaths.OcrSampleImage"
+                      MaxFileCount="5" />
     </DocumentZoneLayoutItem>
     <MainOptionsZoneLayoutGroup>
         <DxFormLayoutItem ColSpanMd="12" CaptionPosition="CaptionPosition.Vertical">
@@ -29,8 +30,9 @@
     OcrRecognizeImagesModel model = new OcrRecognizeImagesModel();
 
     async Task Process() {
-        using var content = CreateMultipartContent();
+        using var content = new MultipartFormDataContent();
         AddCommonParameters(content, model.OutputFormat, model.OutputName);
+        AddDocumentsContent(content);
         content.Add(new StringContent(model.DetectPageOrientation.ToString()), "DetectPageOrientation");
 
         var apiUrl = "api/ocr/recognition/recognize-images";
